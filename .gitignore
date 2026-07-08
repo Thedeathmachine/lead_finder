@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+logs/
+
+# Environment
+.venv/
+venv/
+
+# OS
+.DS_Store
