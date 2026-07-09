@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+Pending
+{% endblock %}
+
+{% block content %}
+
+<h1>Pending Review</h1>
+
+{% if lead %}
+
+<pre>{{ lead }}</pre>
+
+<form action="/pending/reject/{{ lead.id }}" method="post">
+    <button type="submit">Reject</button>
+</form>
+
+<form action="/pending/process/{{ lead.id }}" method="post">
+    <button type="submit">Review</button>
+</form>
+
+<form action="/pending/approve/{{ lead.id }}" method="post">
+    <button type="submit">Contender</button>
+</form>
+
+{% else %}
+
+<h2>No pending leads.</h2>
+
+{% endif %}
+
+{% endblock %}

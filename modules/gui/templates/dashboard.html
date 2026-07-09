@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>⚡ Lead Finder</h1>
+
+<div class="panel">
+
+<h3>City</h3>
+
+<select class="city-select" onchange="window.location='/?city=' + this.value">
+
+{% for city in cities %}
+<option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>
+{{ city }}
+</option>
+{% endfor %}
+
+</select>
+
+</div>
+
+
+<div class="card-grid">
+
+<a href="/pending" class="state-card">
+<h3>Pending</h3>
+<div>{{ dashboard_data[cities[0]]['pending'] }}</div>
+</a>
+
+<a href="/review" class="state-card">
+<h3>Review</h3>
+<div>{{ dashboard_data[cities[0]]['review'] }}</div>
+</a>
+
+<a href="/rejected" class="state-card">
+<h3>Rejected</h3>
+<div>{{ dashboard_data[cities[0]]['rejected'] }}</div>
+</a>
+
+<a href="/contender" class="state-card">
+<h3>Contender</h3>
+<div>{{ dashboard_data[cities[0]]['contender'] }}</div>
+</a>
+
+<a href="/finalised" class="state-card">
+<h3>Finalised</h3>
+<div>{{ dashboard_data[cities[0]]['finalised'] }}</div>
+</a>
+
+<a href="/manual-add" class="state-card">
+<h3>Manual Add</h3>
+<div>+</div>
+</a>
+
+</div>
+
+{% endblock %}
