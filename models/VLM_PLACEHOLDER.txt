@@ -1,0 +1,3 @@
+EXACT MODEL NAME: Qwen2-VL-7B-Instruct-Q4_K_M.gguf
+STATUS: This is a placeholder for the GGUF file.
+INSTRUCTION: Replace this file with the actual weights before switching from MOCK to LOCAL_QWEN.
